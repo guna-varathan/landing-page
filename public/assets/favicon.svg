@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Masters Union">
+  <rect width="64" height="64" rx="14" fill="#090909" />
+  <path
+    d="M14 44V20h6.5l11.5 14.5L43.5 20H50v24h-6.5V30.5L32 44.5 20.5 30.5V44H14z"
+    fill="#ffffff"
+  />
+  <path
+    d="M12 50c12-3 28-3 40 0"
+    stroke="url(#mu-spectrum)"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <defs>
+    <linearGradient id="mu-spectrum" x1="12" y1="50" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#39B6D8" />
+      <stop offset="35%" stop-color="#1C7C54" />
+      <stop offset="70%" stop-color="#F7D544" />
+      <stop offset="100%" stop-color="#E38330" />
+    </linearGradient>
+  </defs>
+</svg>

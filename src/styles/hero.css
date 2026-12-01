@@ -1,0 +1,535 @@
+/* ==========================================================================
+   Hero Carousel, Floating Admissions Widget & 5-Column Quick-Nav Bar
+   Modeled on HKBK's .home1, .home-banner-links-fixed, and .homebannermenu.
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-obsidian);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  min-height: 774px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-slide__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-slide__bg picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-slide__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 9, 9, 0.78) 0%,
+    rgba(9, 9, 9, 0.45) 55%,
+    rgba(9, 9, 9, 0.52) 100%
+  );
+}
+
+.hero-carousel__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: 170px;
+  padding-bottom: 5.5rem;
+  padding-right: 260px; /* Keeps clear of the floating right Admissions card */
+}
+
+/* Left Translucent Hero Card (HKBK pattern) */
+.hero-content-card {
+  max-width: 720px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background-color: rgba(9, 9, 9, 0.72);
+  backdrop-filter: blur(6px);
+  border-left: 4px solid var(--color-gold);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+.hero-content-card__title {
+  font-size: var(--text-hero);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+}
+
+.hero-content-card__emphasis {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+.hero-content-card__bar {
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin-block: 1rem;
+  background: var(--gradient-spectrum);
+  border-radius: var(--radius-pill);
+}
+
+.hero-content-card__subtitle {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  color: var(--color-white);
+}
+
+.hero-content-card__highlights {
+  margin-top: 0.65rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted-dark);
+}
+
+/* HKBK Slide 3 Pipe-Separated Programme Track Links */
+.hero-track-links {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.5rem;
+}
+
+.hero-track-links__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-track-links__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
+  font-weight: 800;
+  color: var(--color-white);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.hero-track-links__link:hover {
+  color: var(--color-gold);
+}
+
+.hero-track-links__sep {
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 400;
+}
+
+@media (max-width: 767px) {
+  .hero-track-links {
+    gap: 0.45rem;
+  }
+
+  .hero-track-links__sep {
+    display: none;
+  }
+
+  .hero-track-links__link {
+    padding: 0.25rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.08);
+    font-size: 0.85rem;
+  }
+}
+
+.hero-content-card__actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* Carousel Controls (Bottom-Left inside Hero) */
+.hero-controls {
+  position: absolute;
+  left: max(var(--gutter-x), calc((100% - var(--container-wide)) / 2 + var(--gutter-x)));
+  bottom: 1.5rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hero-controls__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  background-color: rgba(9, 9, 9, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--color-white);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.hero-controls__btn:hover {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-obsidian);
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hero-dot {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-dot::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.hero-dot--active::before {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  transform: scale(1.18);
+}
+
+/* Floating Right Quick-Widget (HKBK .home-banner-links-fixed) */
+.hero-floating-box {
+  position: absolute;
+  top: 168px;
+  right: 3.5%;
+  z-index: 3;
+  width: 225px;
+  background-color: rgba(9, 9, 9, 0.82);
+  backdrop-filter: blur(6px);
+  box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.55);
+  font-size: var(--text-xs);
+  border-top: 3px solid var(--color-gold);
+}
+
+.hero-floating-box__header {
+  padding: 0.55rem 0.75rem;
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  font-weight: 800;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--color-white);
+}
+
+.hero-floating-box__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-floating-box__link {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  color: var(--color-white);
+  text-decoration: none;
+  line-height: 1.35;
+  border-bottom: 1px solid var(--color-border-dark);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.hero-floating-box__link:hover {
+  background-color: var(--color-surface-dark);
+  color: var(--color-gold);
+}
+
+.hero-floating-box__subheader {
+  padding: 0.45rem 0.75rem;
+  background-color: var(--color-obsidian);
+  color: var(--color-gold);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.hero-marquee {
+  height: 92px;
+  overflow: hidden;
+  background-color: var(--color-amber);
+  color: var(--color-obsidian);
+  position: relative;
+}
+
+.hero-marquee::before,
+.hero-marquee::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-marquee::before {
+  top: 0;
+  background: linear-gradient(180deg, var(--color-amber), transparent);
+}
+
+.hero-marquee::after {
+  bottom: 0;
+  background: linear-gradient(0deg, var(--color-amber), transparent);
+}
+
+.hero-marquee__track {
+  display: flex;
+  flex-direction: column;
+  animation: hero-vertical-marquee 9s linear infinite;
+}
+
+.hero-marquee:hover .hero-marquee__track,
+.hero-marquee:focus-within .hero-marquee__track {
+  animation-play-state: paused;
+}
+
+.hero-marquee__item {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(9, 9, 9, 0.14);
+}
+
+@keyframes hero-vertical-marquee {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+/* Flush 5-Column Quick-Nav Bar (HKBK .homebannermenu) */
+.hero-quick-nav {
+  background-color: var(--color-obsidian);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-quick-nav__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.hero-quick-nav__item {
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hero-quick-nav__item:last-child {
+  border-right: none;
+}
+
+.hero-quick-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-gold);
+  text-align: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.hero-quick-nav__link:hover {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+.hero-quick-nav__link--cta {
+  background: linear-gradient(30deg, var(--color-gold) 52%, var(--color-amber) 52%);
+  color: var(--color-obsidian);
+}
+
+.hero-quick-nav__link--cta:hover {
+  background: var(--color-white);
+  color: var(--color-obsidian);
+}
+
+/* ---------- Responsive Hero Breakpoints ---------- */
+@media (min-width: 1100px) and (max-height: 820px) {
+  .hero-carousel {
+    min-height: 660px;
+  }
+
+  .hero-carousel__inner {
+    padding-top: 155px;
+    padding-bottom: 4.5rem;
+  }
+
+  .hero-floating-box {
+    top: 158px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .hero-carousel {
+    min-height: 620px;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero-carousel__inner {
+    padding-top: 175px;
+    padding-bottom: 1.5rem;
+    padding-right: var(--gutter-x);
+  }
+
+  .hero-floating-box {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: calc(100% - (var(--gutter-x) * 2));
+    max-width: 720px;
+    margin: 0 var(--gutter-x) 4.5rem;
+    align-self: flex-start;
+  }
+
+  .hero-floating-box__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-floating-box__link {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--color-border-dark);
+  }
+
+  .hero-floating-box__link:last-child {
+    border-right: none;
+  }
+
+  .hero-marquee {
+    height: auto;
+    min-height: 44px;
+  }
+
+  .hero-marquee::before,
+  .hero-marquee::after {
+    display: none;
+  }
+
+  .hero-marquee__track {
+    animation: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero-marquee__item[aria-hidden='true'] {
+    display: none;
+  }
+
+  .hero-marquee__item {
+    height: 38px;
+    flex: 1 1 auto;
+    padding-inline: 0.75rem;
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 991px) and (min-width: 768px) {
+  .hero-quick-nav__link {
+    font-size: 0.72rem;
+    padding: 0.5rem 0.35rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-carousel {
+    min-height: 560px;
+  }
+
+  .hero-carousel__inner {
+    padding-top: 185px;
+    padding-bottom: 1.25rem;
+  }
+
+  .hero-floating-box {
+    width: calc(100% - (var(--gutter-x) * 2));
+    margin-bottom: 4.5rem;
+  }
+
+  .hero-floating-box__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-floating-box__link {
+    border-right: none;
+  }
+
+  .hero-quick-nav__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-quick-nav__item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .hero-quick-nav__item:last-child {
+    grid-column: 1 / -1;
+    border-bottom: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee__track {
+    animation: none;
+  }
+}

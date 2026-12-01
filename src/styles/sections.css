@@ -1,0 +1,400 @@
+/* ==========================================================================
+   Batch 1 Sections: KPI Strip, About Split & Programme Directory
+   Closely mirrors HKBK's .top-placement-acre, .homeabout, and .home-coursesection
+   ========================================================================== */
+
+/* ---------- Section 3: Top Stats Strip (HKBK .top-placement-acre) ---------- */
+.kpi-strip {
+  background-color: var(--color-light-gray);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.kpi-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding: 1.85rem 2.5rem;
+}
+
+.kpi-strip__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: left;
+  padding-inline: 0.75rem;
+}
+
+.kpi-strip__item + .kpi-strip__item {
+  border-left: 1px solid var(--color-border-light);
+}
+
+.kpi-strip__value {
+  font-size: clamp(2.1rem, 3.2vw, 3rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--color-obsidian);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.kpi-strip__value::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-top: 0.35rem;
+  background: var(--gradient-spectrum);
+}
+
+.kpi-strip__label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-text-muted-light);
+  max-width: 19ch;
+}
+
+@media (max-width: 991px) {
+  .kpi-strip__grid {
+    padding: 1.5rem var(--gutter-x);
+    gap: 1rem;
+  }
+
+  .kpi-strip__item {
+    gap: 0.65rem;
+    padding-inline: 0.45rem;
+  }
+
+  .kpi-strip__value {
+    font-size: 1.75rem;
+  }
+
+  .kpi-strip__label {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .kpi-strip__grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.5rem var(--gutter-x);
+    gap: 1.25rem;
+  }
+
+  .kpi-strip__item {
+    justify-content: flex-start;
+    padding-inline: 0;
+  }
+
+  .kpi-strip__item + .kpi-strip__item {
+    border-left: none;
+    border-top: 1px solid var(--color-border-light);
+    padding-top: 1.25rem;
+  }
+
+  .kpi-strip__label {
+    max-width: none;
+  }
+}
+
+/* ---------- Section 4: About Section (HKBK .homeabout) ---------- */
+.about-split {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: center;
+}
+
+.about-split__media {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background-color: var(--color-obsidian);
+}
+
+.about-split__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-split__caption {
+  padding: 0.65rem 1rem;
+  background-color: var(--color-obsidian);
+  color: var(--color-gold);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.about-split__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about-split__heading {
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: var(--color-obsidian);
+}
+
+.about-split__heading-emphasis {
+  font-family: var(--font-serif);
+  font-style: italic;
+  text-transform: none;
+  font-weight: 700;
+}
+
+.about-split__bar {
+  width: 60px;
+  height: 3px;
+  background: var(--gradient-spectrum);
+  border-radius: var(--radius-pill);
+}
+
+.about-split__text {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-text-muted-light);
+}
+
+.about-split__toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.35rem 0;
+  background: transparent;
+  border: none;
+  color: var(--color-link-on-light);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.about-split__toggle:hover {
+  color: var(--color-amber-text-light);
+}
+
+.about-model-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+  background-color: var(--color-light-gray);
+  border-left: 3px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+}
+
+.about-model-grid__title {
+  font-size: var(--text-xs);
+  font-weight: 800;
+  color: var(--color-obsidian);
+  margin-bottom: 0.25rem;
+}
+
+.about-model-grid__desc {
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--color-text-muted-light);
+}
+
+@media (max-width: 991px) {
+  .about-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-model-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Section 5: Programme Directory (HKBK .home-coursesection) ---------- */
+.directory-split {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.directory-intro__title {
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--color-gold);
+  margin-bottom: 0.85rem;
+}
+
+.directory-intro__copy {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-text-muted-dark);
+  margin-bottom: 1.75rem;
+}
+
+.directory-intro__browse-label {
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  margin-bottom: 0.85rem;
+}
+
+.directory-browse-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.directory-browse-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 36px;
+  color: var(--color-gold);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.directory-browse-link:hover {
+  color: var(--color-white);
+  transform: translateX(3px);
+}
+
+.directory-browse-link__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+  color: var(--color-obsidian);
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.directory-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.directory-category__badge {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  background-color: var(--color-white);
+  color: var(--color-obsidian);
+  font-size: var(--text-xs);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.directory-subgroups {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.directory-subgroup__title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-gold);
+  margin-bottom: 0.45rem;
+}
+
+.directory-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.directory-links__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.directory-links__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.1rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dotted var(--color-gold);
+  color: var(--color-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.directory-links__btn:hover {
+  color: var(--color-amber);
+  border-bottom-color: var(--color-amber);
+}
+
+.directory-links__sep {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 991px) {
+  .directory-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .directory-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .directory-links__sep {
+    display: none;
+  }
+}
+
+/* ---------- Programme Detail Modal ---------- */
+.programme-modal {
+  width: min(560px, 100%);
+  background-color: var(--color-obsidian);
+  color: var(--color-white);
+  border: 1px solid var(--color-border-dark);
+  border-top: 4px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.programme-modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.85rem;
+}
+
+.programme-modal__summary {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted-dark);
+  margin-bottom: 1.25rem;
+}

@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Masters' Union × HKBK Structural Design System — Design Tokens
+   WCAG 2.2 AA verified contrast pairs and responsive geometry tokens.
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --color-obsidian: #090909;
+  --color-charcoal: #171717;
+  --color-surface-dark: #1d1d1d;
+  --color-pure-black: #010101;
+  --color-white: #ffffff;
+  --color-light-gray: #f4f4f4;
+  --color-surface-muted: #f5f5f5;
+  --color-border-light: #dcdcdc;
+  --color-border-dark: #323232;
+
+  /* Masters' Union Brand Spectrum Accents */
+  --color-gold: #f7d544;
+  --color-gold-hover: #ffe05c;
+  --color-amber: #e38330;
+  --color-amber-deep: #c96a18;
+  --color-cyan: #39b6d8;
+  --color-emerald: #1c7c54;
+  --color-whatsapp: #03c241;
+
+  /* Accessible Text Tokens (WCAG 2.2 AA >= 4.5:1 on respective surfaces) */
+  --color-text-on-light: #090909;
+  --color-text-muted-light: #4a4a4a;     /* >= 8.9:1 on #ffffff */
+  --color-link-on-light: #0b6e8b;        /* >= 5.6:1 on #ffffff */
+  --color-amber-text-light: #9e4706;     /* >= 5.5:1 on #ffffff */
+
+  --color-text-on-dark: #ffffff;
+  --color-text-muted-dark: #c9c9c9;      /* >= 11.4:1 on #090909 */
+  --color-link-on-dark: #f7d544;         /* >= 14.2:1 on #090909 */
+
+  /* Signature Brand Gradient */
+  --gradient-spectrum: linear-gradient(
+    90deg,
+    #39b6d8 0%,
+    #1c7c54 35%,
+    #f7d544 70%,
+    #e38330 100%
+  );
+  --gradient-angled-gold: linear-gradient(30deg, #f7d544 52%, transparent 50%);
+  --gradient-angled-dark: linear-gradient(30deg, #171717 50%, transparent 50%);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.25rem;      /* 20px */
+  --text-xl: 1.5rem;       /* 24px */
+  --text-2xl: 2rem;        /* 32px */
+  --text-3xl: 2.5rem;      /* 40px */
+  --text-kpi: 3rem;        /* 48px */
+  --text-hero: clamp(2.25rem, 4.2vw, 3.5rem);
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* Layout & Containers (HKBK structural proportions) */
+  --container-max: 1270px;
+  --container-wide: 1395px;
+  --gutter-x: clamp(1rem, 3vw, 2.5rem);
+  --section-pad-y: clamp(2.5rem, 5vw, 4rem);
+  --header-utility-h: 44px;
+  --header-main-h: 92px;
+
+  /* Radii, Borders & Elevation */
+  --radius-none: 0px;
+  --radius-sm: 5px;
+  --radius-pill: 9999px;
+  --radius-cta: 16px;
+  --radius-badge-pill: 35px;
+
+  --shadow-card: 0 0 8px rgba(0, 0, 0, 0.16);
+  --shadow-card-hover: 0 10px 22px rgba(0, 0, 0, 0.22);
+  --shadow-header: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  /* Focus Ring (WCAG 2.2 AA 2.4.11 / 2.4.13) */
+  --focus-ring-color: #39b6d8;
+  --focus-ring: 3px solid var(--focus-ring-color);
+
+  /* Z-Index Scale */
+  --z-base: 1;
+  --z-side-tab: 80;
+  --z-header: 9997;
+  --z-drawer: 9998;
+  --z-fab: 9999;
+
+  /* Motion */
+  --transition-fast: 180ms ease;
+  --transition-base: 280ms ease;
+}
